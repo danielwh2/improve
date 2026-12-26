@@ -17,7 +17,7 @@ improve onboarding emails    any goal in plain words
 
 ![Fourteen lenses: slop, bugs, speed, cost, tests, ci, compute, tools, evals, backlog, history, skill, ui, writing](assets/lenses.svg)
 
-Each lens has its own short playbook, and only the one you run is loaded. `tools`, `compute` and `evals` read your past Claude Code and Codex sessions to see where agents wait, retry and fail. The script runs locally and hides common secrets, but the agent does read parts of those sessions.
+Most lenses have their own short playbook, and only the one you run is loaded. `tools`, `compute` and `evals` read your past Claude Code and Codex sessions to see where agents wait, retry and fail. The script runs locally and hides common secrets, but the agent does read parts of those sessions.
 
 It uses one agent plus one reviewer, unless you ask for more. It never pushes, merges or closes anything unless you ask.
 
@@ -44,9 +44,10 @@ It can dig deeper, but it costs more and does not always win. For a quick sweep,
 | `speed` | dashboard from 2,284 database trips to 3, $1.50 |
 | `tests` | suite from 3.1 s to 0.2 s, 10 of 10 planted bugs caught. Theo's prompt: 0.08 s, 8 of 10 |
 | `backlog` | about level with Theo's prompt, for more money |
-| `ci`, `tools` | lost to Theo's prompts, then rewritten. Only a small audit since |
+| `ci` | lost to Theo's prompt, then rewritten. Only a small audit since |
+| `tools` | no fair comparison: the test pointed it at the wrong project. Rewritten, only a small audit since |
 | `compute`, `history` | audits only |
-| `evals` | not tested yet |
+| `evals`, `ui`, `writing` | not tested yet |
 
 ## Install
 
