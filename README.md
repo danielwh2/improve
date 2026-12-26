@@ -19,6 +19,19 @@ improve onboarding emails    any goal in plain words
 
 It never pushes, merges or closes anything unless you ask.
 
+## Tested
+
+`improve bugs` against simply asking for a bug fix, on Opus 5.6, runs of the shipped version:
+
+| | improve | just asking |
+|---|---|---|
+| 10 planted bugs | 10 found | 10 found |
+| Untouched library, own counts | 24 and 49 fixed | about 30 to 50 fixed |
+| Cost per run | $8 to $11 | $4 to $8 |
+| Time per run | 20 to 31 min | 6 to 13 min |
+
+It does not find more bugs. You pay for one commit per fix, a second agent attacking the result, and a list of the calls it left to you. For a quick sweep, just ask.
+
 ## Install
 
 Copy `skills/improve` into `~/.claude/skills` or `~/.agents/skills`.
