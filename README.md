@@ -1,6 +1,6 @@
 # improve
 
-An agent skill that makes something you already have measurably better.
+An agent skill that makes a codebase you already have measurably better.
 
 ![Measure, hunt, attack, ship, then repeat until a hunt finds nothing new](assets/loop.svg)
 
@@ -8,46 +8,35 @@ An agent skill that makes something you already have measurably better.
 
 ```
 improve                      picks what to work on
-improve slop bugs            fixes, on its own branch
+improve slop tests           fixes, on its own branch
 improve speed audit          report only
 improve speed quick          one round
 improve speed delusional     aims for 100x, reports what it measured
-improve onboarding emails    any goal in plain words
 ```
 
-![Fourteen lenses: slop, bugs, speed, cost, tests, ci, compute, tools, evals, backlog, history, skill, ui, writing](assets/lenses.svg)
+![Four lenses: slop, cost, speed, tests](assets/lenses.svg)
 
-Most lenses have their own short playbook, and only the one you run is loaded. `tools`, `compute`, `evals`, `tests` and `history` read your past Claude Code and Codex sessions to see where agents wait, retry and fail. The script runs locally and hides common secrets, but the agent does read parts of those sessions.
+- `slop` removes code nobody needs
+- `cost` cuts database trips, payloads and logs
+- `speed` cuts what a user waits for
+- `tests` makes the suite faster and better at catching bugs
+
+Only the playbook you run is loaded. `tests` also reads your past Claude Code and Codex sessions to find tests that caught real mistakes. The script runs locally and hides common secrets, but the agent does read parts of those sessions.
 
 It uses one agent plus one reviewer, unless you ask for more. It never pushes, merges or closes anything unless you ask.
 
 ## Tested
 
-Mostly one run each on Opus 5.6, so treat these as signs, not proof. Some playbooks were edited after their run.
+One run each on Opus 5.6, on a small sample app with planted waste. A hidden check compared the app before and after: same output in every case it tried, and nothing removed that was still needed. Small wording edits to the skill came after these runs.
 
-**Bugs**, against simply asking for a bug fix:
+| Lens | Before | After | Cost |
+|---|---|---|---|
+| `slop` | 241 lines of source | 164 | $0.99 |
+| `cost` | 2,284 database trips for the dashboard | 2 | $1.53 |
+| `speed` | 2,284 database trips for the dashboard | 3 | $1.49 |
+| `tests` | 3.1 s, 7 of 10 planted bugs caught | 0.2 s, 10 of 10 | $1.16 |
 
-| | improve | just asking |
-|---|---|---|
-| ply2d, 124 known bugs | 67 fixed, $16, 38 min | 40 fixed, $6, 9 min |
-| css3d, 41 known bugs | 16 fixed, $10, 28 min | 16 fixed, $4, 6 min |
-| css3d, 10 planted bugs | 7 fixed | 10 fixed |
-
-It can dig deeper, but it costs more and does not always win. For a quick sweep, just ask.
-
-**The rest:**
-
-| Lens | Result |
-|---|---|
-| `slop` | a third of a sample app's source removed, same behaviour, $1 |
-| `cost` | dashboard from 2,284 database trips to 2, $1.50. Theo's prompt got the same for $4, before its last round was cut off |
-| `speed` | dashboard from 2,284 database trips to 3, $1.50 |
-| `tests` | suite from 3.1 s to 0.2 s, 10 of 10 planted bugs caught. Theo's prompt: 0.08 s, 8 of 10 |
-| `backlog` | about level with Theo's prompt, for more money |
-| `ci` | lost to Theo's prompt, then rewritten. Only a small audit since |
-| `tools` | no fair comparison: the test pointed it at the wrong project. Rewritten, only a small audit since |
-| `compute`, `history` | audits only |
-| `evals`, `ui`, `writing` | not tested yet |
+Theo's own prompts on the same app: `tests` reached 0.08 s and 8 of 10 for $1.03. `cost` reached the same 2 trips for $4.12, before its last round was cut off. `slop` and `speed` have no fair comparison yet.
 
 ## Install
 

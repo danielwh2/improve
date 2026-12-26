@@ -1,6 +1,6 @@
 ---
 name: improve
-description: "Broad improvement pass over something that already exists: a codebase, app, site, document, skill, prompt or workflow. Measure, hunt for wins, attack each one, ship the survivors, repeat. Use for 'improve this repo', 'make it faster', 'cut the slop', 'find bugs', 'trim costs', 'fix our slow CI', 'purge junk tests', 'clean up issues and PRs', 'my machine runs out of memory', 'learn from my agent history', 'turn failures into evals', 'do our skills earn their context'. Not for one known bug, one named tweak, or building something new."
+description: "Broad improvement pass over something that already exists: a codebase, app or site. Measure, hunt for wins, attack each one, ship the survivors, repeat. Use for 'improve this repo', 'make it faster', 'cut the slop', 'trim costs', 'too many database queries', 'purge junk tests', 'our tests are slow or flaky'. Not for one known bug, one named tweak, or building something new."
 ---
 
 # Improve
