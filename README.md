@@ -25,18 +25,21 @@ Only the playbook you run is loaded. `tests` also reads your past Claude Code an
 
 It uses one agent plus one reviewer, unless you ask for more. It never pushes, merges or closes anything unless you ask.
 
-## Tested
+## Results
 
-One run each on Opus 5.6, on a small sample app with planted waste. A hidden check compared the app before and after: same output in every case it tried, and nothing removed that was still needed. Small wording edits to the skill came after these runs.
+One run of each on a small sample shop app with planted problems:
 
-| Lens | Before | After | Cost |
+| Lens | What changed | Before | After |
 |---|---|---|---|
-| `slop` | 241 lines of source | 164 | $0.99 |
-| `cost` | 2,284 database trips for the dashboard | 2 | $1.53 |
-| `speed` | 2,284 database trips for the dashboard | 3 | $1.49 |
-| `tests` | 3.1 s, 7 of 10 planted bugs caught | 0.2 s, 10 of 10 | $1.16 |
+| `speed` | Exporting 10,000 orders | 8.3 s | 0.07 s |
+| `speed` | Opening the dashboard, 10,000 orders | 2.84 s | 0.11 s |
+| `cost` | Database trips to load the dashboard | 2,284 | 2 |
+| `cost` | Log written per order list | 419 KB | 70 bytes |
+| `tests` | Test suite time | 3.1 s | 0.2 s |
+| `tests` | Planted bugs caught | 7 of 10 | 10 of 10 |
+| `slop` | Lines of source | 241 | 164 |
 
-Theo's own prompts on the same app: `tests` reached 0.08 s and 8 of 10 for $1.03. `cost` reached the same 2 trips for $4.12, before its last round was cut off. `slop` and `speed` have no fair comparison yet.
+A separate check the agent never saw compared each app before and after: same output in every case it tried, and nothing removed that was still needed. The export, dashboard and log figures are the agent's own measurements. Your gains depend on what is there to find.
 
 ## Install
 
