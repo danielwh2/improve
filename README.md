@@ -2,7 +2,7 @@
 
 An agent skill that makes something you already have measurably better.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/loop-dark.svg"><img src="assets/loop-light.svg" alt="Measure, hunt, attack, ship, then repeat until two hunts find nothing new"></picture>
+![Measure, hunt, attack, ship, then repeat until two hunts find nothing new](assets/loop.svg)
 
 ## Use
 
@@ -13,7 +13,7 @@ improve speed audit          report only
 improve onboarding emails    any goal in plain words
 ```
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenses-dark.svg"><img src="assets/lenses-light.svg" alt="Twelve lenses: slop, bugs, speed, cost, tests, ci, agents, evals, backlog, ui, writing, skill"></picture>
+![Twelve lenses: slop, bugs, speed, cost, tests, ci, agents, evals, backlog, ui, writing, skill](assets/lenses.svg)
 
 It never pushes, merges or closes anything unless you ask.
 
