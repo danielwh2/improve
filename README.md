@@ -15,26 +15,42 @@ improve speed delusional     aims for 100x, reports what it measured
 improve onboarding emails    any goal in plain words
 ```
 
-![Twelve lenses: slop, bugs, speed, cost, tests, ci, agents, evals, backlog, ui, writing, skill](assets/lenses.svg)
+![Fourteen lenses: slop, bugs, speed, cost, tests, ci, compute, tools, evals, backlog, history, skill, ui, writing](assets/lenses.svg)
 
-It never pushes, merges or closes anything unless you ask.
+Each lens has its own short playbook, and only the one you run is loaded. `tools`, `compute` and `evals` read your past Claude Code and Codex sessions to see where agents wait, retry and fail. The script runs locally and hides common secrets, but the agent does read parts of those sessions.
+
+It uses one agent plus one reviewer, unless you ask for more. It never pushes, merges or closes anything unless you ask.
 
 ## Tested
 
-`improve bugs` against simply asking for a bug fix, on Opus 5.6, runs of the shipped version:
+Mostly one run each on Opus 5.6, so treat these as signs, not proof. Some playbooks were edited after their run.
+
+**Bugs**, against simply asking for a bug fix:
 
 | | improve | just asking |
 |---|---|---|
-| 10 planted bugs | 10 found | 10 found |
-| Untouched library, own counts | 24 and 49 fixed | about 30 to 50 fixed |
-| Cost per run | $8 to $11 | $4 to $8 |
-| Time per run | 20 to 31 min | 6 to 13 min |
+| ply2d, 124 known bugs | 67 fixed, $16, 38 min | 40 fixed, $6, 9 min |
+| css3d, 41 known bugs | 16 fixed, $10, 28 min | 16 fixed, $4, 6 min |
+| css3d, 10 planted bugs | 7 fixed | 10 fixed |
 
-It does not find more bugs. You pay for one commit per fix, a second agent attacking the result, and a list of the calls it left to you. For a quick sweep, just ask.
+It can dig deeper, but it costs more and does not always win. For a quick sweep, just ask.
+
+**The rest:**
+
+| Lens | Result |
+|---|---|
+| `slop` | a third of a sample app's source removed, same behaviour, $1 |
+| `cost` | dashboard from 2,284 database trips to 2, $1.50. Theo's prompt got the same for $4, before its last round was cut off |
+| `speed` | dashboard from 2,284 database trips to 3, $1.50 |
+| `tests` | suite from 3.1 s to 0.2 s, 10 of 10 planted bugs caught. Theo's prompt: 0.08 s, 8 of 10 |
+| `backlog` | about level with Theo's prompt, for more money |
+| `ci`, `tools` | lost to Theo's prompts, then rewritten. Only a small audit since |
+| `compute`, `history` | audits only |
+| `evals` | not tested yet |
 
 ## Install
 
-Copy `skills/improve` into `~/.claude/skills` or `~/.agents/skills`.
+Copy the whole `skills/improve` folder into `~/.claude/skills` or `~/.agents/skills`. The history script needs Python 3, and `zstd` to read compressed Codex sessions.
 
 Any other agent: `Read skills/improve/SKILL.md and follow it: improve <target>`
 
