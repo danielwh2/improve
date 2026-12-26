@@ -17,7 +17,7 @@ improve onboarding emails    any goal in plain words
 
 ![Fourteen lenses: slop, bugs, speed, cost, tests, ci, compute, tools, evals, backlog, history, skill, ui, writing](assets/lenses.svg)
 
-Most lenses have their own short playbook, and only the one you run is loaded. `tools`, `compute` and `evals` read your past Claude Code and Codex sessions to see where agents wait, retry and fail. The script runs locally and hides common secrets, but the agent does read parts of those sessions.
+Most lenses have their own short playbook, and only the one you run is loaded. `tools`, `compute`, `evals`, `tests` and `history` read your past Claude Code and Codex sessions to see where agents wait, retry and fail. The script runs locally and hides common secrets, but the agent does read parts of those sessions.
 
 It uses one agent plus one reviewer, unless you ask for more. It never pushes, merges or closes anything unless you ask.
 
