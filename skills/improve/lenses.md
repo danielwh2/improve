@@ -19,7 +19,7 @@ For any other goal, write down the measure, what must stay true, and the absurd 
 
 ## Easy to get wrong
 
-- **bugs**: "proved" means an exhaustive check or a real proof. Random tests give "no counterexample in N cases".
+- **bugs**: hunt once by promise and once by input. By promise: list every default, unit, size, limit and rule in the docs, types and comments, and compare each with what the code computes. By input: run thousands of random and extreme cases (scaled, mirrored, rotated, empty, exactly at a limit, split in two, several calls before one update) through each core function, and compare the result with a second path that should agree: another backend, an inverse, or a slow obvious version you write. "Proved" means an exhaustive check or a real proof. Random tests give "no counterexample in N cases".
 - **tests**: before deleting one, break the code it covers. If nothing else fails, keep it or replace it. Tests that touch no code just go.
 - **ci**: improve existing workflows. New workflows, runners or providers go on the user's list.
 - **agents**, **evals**: sessions live in `~/.claude/projects` and `~/.codex/sessions`. They hold secrets, so quote the minimum and keep it on this machine. Fix the tool before documenting its quirk.

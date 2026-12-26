@@ -2,7 +2,7 @@
 
 An agent skill that makes something you already have measurably better.
 
-![Measure, hunt, attack, ship, then repeat until two hunts find nothing new](assets/loop.svg)
+![Measure, hunt, attack, ship, then repeat until a hunt finds nothing new](assets/loop.svg)
 
 ## Use
 
@@ -10,7 +10,8 @@ An agent skill that makes something you already have measurably better.
 improve                      picks what to work on
 improve slop bugs            fixes, on its own branch
 improve speed audit          report only
-improve delusional           aims for 100x, reports what it measured
+improve speed quick          one round
+improve speed delusional     aims for 100x, reports what it measured
 improve onboarding emails    any goal in plain words
 ```
 
