@@ -1,12 +1,8 @@
 # Tests
 
-A test earns its place by catching mistakes. Measure suite time, flakes and planted bugs caught.
+Pick the behaviour that would hurt most if broken. Run the relevant tests once and measure. Separate setup, execution and teardown. Use supplied run summaries for CI. Never fetch raw logs or session history.
 
-1. **Baseline.** Time the whole suite and each file. Run it 10 times, or 3 when it takes over 5 minutes, and once in random order, to find the flakes. Where CI exists, add its wall time and how often it failed and then passed on the same commit (`gh run list`, `gh run view --log-failed`).
-2. **Find the good tests first.** Look through failed CI runs, agent history (`scripts/history.py`) and commits that fixed a bug along with a test, over the last 30 days or more. A test that caught a real mistake is protected.
-3. **Plant bugs.** Make a list of 10 to 20 small realistic breaks across the code that matters, and note which tests catch each. This is the score to hold.
-4. **Mark every other test** keep, trim or delete. Delete tests that cannot fail, repeat what the types prove, test the framework or a mock, pin wording or snapshots nobody reads, or check that a removed feature is still gone. Before deleting one that runs real code, break that code: if nothing else fails, keep it or replace it with a better one.
-5. **Fix flakes at the cause**: shared state, real time, order, network, ports. A retry or a longer sleep hides it.
-6. **Then speed**: slow setup done per test, real waits, files that could run side by side. If CI time did not drop, find what is holding it and fix that.
-
-Finish with time before and after, tests before and after, and planted bugs caught before and after. The last number must not fall.
+- **Weak tests.** In a disposable copy, introduce one plausible mistake at a time, such as dropping the last row or reversing a comparison. Verify a relevant assertion fails, then restore and rerun. A crash during setup doesn't count. In audit mode describe the probe only.
+- **Redundant tests.** Before removing one, show the remaining suite catches the same mistakes. Keep a matrix of fault to failing test before and after. A higher total can hide a lost case. Protect past regressions and distinct environments.
+- **Flakes.** Repeat only the suspect group within budget, alone and reordered. Record failures over attempts and any seed. Control time, shared state or scheduling at the cause. A green retry proves little.
+- **Slow tests.** Remove real waits and repeated setup while preserving isolation. Compare the same suite and fault set. If the delay is outside the suite, trace the CI critical path with [speed](speed.md).

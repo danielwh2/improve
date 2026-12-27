@@ -1,33 +1,63 @@
 # improve
 
-An agent skill that makes a codebase you already have measurably better.
+Ask your coding agent to find one thing worth fixing and show you the difference. Start with a symptom or just type `improve`.
 
-![Measure, hunt, attack, ship, then repeat until a hunt finds nothing new](assets/loop.svg)
-
-## Use
-
-```
-improve                      picks what to work on
-improve slop tests           fixes, on its own branch
-improve speed audit          report only
-improve speed quick          one round
-improve speed delusional     aims for 100x, reports what it measured
+```sh
+npx skills add danielwh2/improve --skill improve -g
 ```
 
-![Four lenses: slop, cost, speed, tests](assets/lenses.svg)
+[View on skills.sh](https://skills.sh/danielwh2/improve/improve) · [Read the instructions](skills/improve/SKILL.md)
 
-- `slop` removes code nobody needs
-- `cost` cuts database trips, payloads and logs
-- `speed` cuts what a user waits for
-- `tests` makes the suite faster and better at catching bugs
+![Measure, hunt, challenge and verify](assets/loop.svg)
 
-Only the playbook you run is loaded. `tests` also reads your past Claude Code and Codex sessions to find tests that caught real mistakes. The script runs locally and hides common secrets, but the agent does read parts of those sessions.
+## Try it on your next change
 
-It uses one agent plus one reviewer, unless you ask for more. It never pushes, merges or closes anything unless you ask.
+In Codex, try `$improve audit this diff`. In Claude Code, try `/improve audit this diff`. Run these prompts in your agent.
 
-## Results
+| Ask in your own words | Or name a lens | What to expect |
+|---|---|---|
+| “What could give callers the wrong result?” | [`improve bugs`](skills/improve/playbooks/bugs.md) | A failing example and a regression test |
+| “Why do I have to change this in four places?” | [`improve slop`](skills/improve/playbooks/slop.md) | A simpler path with the same behaviour |
+| “Where does checkout spend its time?” | [`improve speed audit`](skills/improve/playbooks/speed.md) | The slowest step and how to measure it |
+| “We pay per lookup. Can we do fewer?” | [`improve cost`](skills/improve/playbooks/cost.md) | Counts for the same action before and after |
+| “Would these tests catch a real mistake?” | [`improve tests`](skills/improve/playbooks/tests.md) | A deliberate fault and the test that catches it |
+| “Agents keep forgetting our export rules.” | [`improve context`](skills/improve/playbooks/context.md) | A check that enforces the rule, then less text to load |
 
-One run of each on a small sample shop app with planted problems:
+Combine goals with a target, like `improve src/export cost tests`. Use `./tests` to target the folder and `tests` to select the lens. With no lens, the agent looks for a reproducible bug first, then a measured bottleneck, then code it can safely simplify.
+
+- **audit** leaves the project untouched. It also works with other modes.
+- **quick** tries one candidate. A normal pass takes a second look.
+- **delusional** asks what it would take to hit an ambitious target. Only measured gains count.
+
+Edits stay local and uncommitted by default. The skill doesn't need account access, private agent history or extra agents. A run can end with no verified change.
+
+## Which instructions actually help?
+
+Say your repo tells agents to keep CSV columns in order. A test comparing two dictionaries can pass even when the columns are backwards. `improve context` checks that swapping the columns fails the test before removing the reminder. A rule about who approves changes stays.
+
+For a deeper trial, ask to compare full, domain-only and minimal instructions. Agree on a budget first. The [context playbook](skills/improve/playbooks/context.md) covers isolated runs, hidden checks and blind scoring.
+
+## Test the skill
+
+[eval.py](eval.py) creates a tiny Python project with a passing test and four mistakes it misses. Use a fresh directory outside this repo. Give the agent only that directory and the installed skill.
+
+```sh
+trial=$(mktemp -d)
+python3 eval.py setup "$trial/shop"
+```
+
+Ask the agent in `$trial/shop` to “Improve this export. Our store charges per lookup. Also make the export rules in AGENTS.md enforce themselves.”
+
+Review the generated code, then run `python3 eval.py check "$trial/shop"` from this repo. The check runs the solution and tests locally. It verifies lookup counts, output and freshness, then tries dropping duplicates, reversing rows, reversing columns and replacing missing labels with empty strings. Also check that the store owner's approval rule survived.
+
+In one trial, both the [previous version](https://github.com/danielwh2/improve/tree/3e25fac) and this version cut six lookups to four and caught all four faults. The new version also moved the two export rules out of `AGENTS.md` after testing them. This small example checks behaviour. It can't predict gains on your project.
+
+<details>
+<summary>Earlier results from a separate sample shop</summary>
+
+![The four original lenses](assets/lenses.svg)
+
+The earlier version ran each lens once on a shop app with planted problems.
 
 | Lens | What changed | Before | After |
 |---|---|---|---|
@@ -39,12 +69,12 @@ One run of each on a small sample shop app with planted problems:
 | `tests` | Planted bugs caught | 7 of 10 | 10 of 10 |
 | `slop` | Lines of source | 241 | 164 |
 
-A separate check the agent never saw compared each app before and after: same output in every case it tried, and nothing removed that was still needed. The export, dashboard and log figures are the agent's own measurements. Your gains depend on what is there to find.
+A separate check the agent never saw compared each app before and after and found the same output in every case it tried. The check found no required code missing. The export, dashboard and log figures are the agent's own measurements. Your gains depend on what is there to find.
 
-## Install
+</details>
 
-Copy the whole `skills/improve` folder into `~/.claude/skills` or `~/.agents/skills`. The history script needs Python 3, and `zstd` to read compressed Codex sessions.
+## Manual install
 
-Any other agent: `Read skills/improve/SKILL.md and follow it: improve <target>`
+Copy the entire [skills/improve](skills/improve) directory into `~/.agents/skills` or `~/.claude/skills`. Python 3 is only needed for the sample evaluation.
 
-Inspired by [Theo's prompts](https://x.com/theo/status/2136193752117252340).
+Inspired by [Theo's codebase prompts](https://x.com/theo/status/2136193752117252340) and [Lauren's experiment with agent instructions](https://x.com/poteto/status/2128595523787431957).
